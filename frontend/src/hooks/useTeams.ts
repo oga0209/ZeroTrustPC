@@ -1,0 +1,60 @@
+import { useState, useCallback } from 'react';
+import { apiRequest } from '@/lib/api';
+
+export interface Team {
+  id: string;
+  name: string;
+  workspaceId: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export function useTeams() {
+  const [teams, setTeams] = useState<Team[]>([]);
+  const [members, setMembers] = useState<TeamMember[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  const fetchTeams = useCallback(async (workspaceId: string) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const data = await apiRequest<Team[]>(`/organization/workspaces/${workspaceId}/teams`);
+      setTeams(data);
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('Unknown error occurred'));
+      throw err;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  const fetchTeamMembers = useCallback(async (teamId: string) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const data = await apiRequest<TeamMember[]>(`/organization/teams/${teamId}/members`);
+      setMembers(data);
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('Unknown error occurred'));
+      throw err;
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  return {
+    teams,
+    members,
+    isLoading,
+    error,
+    fetchTeams,
+    fetchTeamMembers,
+  };
+}
