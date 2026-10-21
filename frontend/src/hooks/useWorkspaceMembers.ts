@@ -16,7 +16,7 @@ export interface WorkspaceMember {
 }
 
 export interface AddMemberPayload {
-  userId: string;
+  email: string;
   role?: string;
 }
 
