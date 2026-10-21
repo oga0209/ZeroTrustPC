@@ -54,7 +54,7 @@ export default function ProjectPage() {
     }
   };
 
-  const selectedTask = tasks.find(t => t.id === selectedTaskId);
+  const selectedTask = tasks.find(t => t.id === selectedTaskId) || null;
 
   if (isLoading) {
     return <div className="flex items-center justify-center h-screen text-gray-500">Loading project tasks...</div>;
