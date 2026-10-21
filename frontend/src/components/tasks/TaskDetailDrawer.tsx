@@ -21,6 +21,7 @@ interface TaskDetailDrawerProps {
   task: Task | null;
   isOpen: boolean;
   onClose: () => void;
+  onSave?: (task: Task) => Promise<void>;
 }
 
 const PRIORITY_COLORS: Record<string, string> = {
@@ -92,6 +93,7 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
         dueAt: editedTask.dueAt || null,
         mood: editedTask.mood || null,
       });
+      if (onSave) await onSave(editedTask);
       onClose();
     } catch (err) {
       console.error('Failed to save task details', err);
