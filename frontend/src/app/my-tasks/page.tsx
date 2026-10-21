@@ -63,7 +63,7 @@ export default function MyTasksPage() {
     }
   }, [selectedTeamId, fetchTeamMembers]);
 
-  // 4. Fetch tasks when workspaceId is available
+  // 4. Fetch tasks
   const loadAllTasks = useCallback(async () => {
     if (!workspaceId) return;
     try {
@@ -119,6 +119,17 @@ export default function MyTasksPage() {
     } catch (err) {
       console.error('Failed to create task', err);
       alert('Failed to create task');
+    }
+  };
+
+  const handleUpdateTask = async (updatedTask: any) => {
+    if (!selectedTaskId) return;
+    try {
+      await updateTask(selectedTaskId, updatedTask);
+      await loadAllTasks();
+    } catch (err) {
+      console.error('Failed to update task', err);
+      alert('Failed to update task');
     }
   };
 
@@ -215,7 +226,7 @@ export default function MyTasksPage() {
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-slate-400">
               <p>No tasks due today. Enjoy your day!</p>
-            </div>
+            </div >
           )}
         </section>
 
@@ -246,7 +257,7 @@ export default function MyTasksPage() {
           ) : (
             <div className="flex flex-col items-center justify-center py-12 text-slate-400">
               <p>No tasks scheduled for this week.</p>
-            </div>
+            </div >
           )}
         </section>
       </div>
