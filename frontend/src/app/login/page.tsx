@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth } from '../../hooks/useAuth';
 import { Lock, Mail, User, Loader2, AlertCircle, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 export default function AuthPage() {

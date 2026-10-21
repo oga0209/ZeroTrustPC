@@ -1,14 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import TaskList from '@/components/tasks/TaskList';
-import TaskCreateModal from '@/components/tasks/TaskCreateModal';
-import TaskDetailDrawer from '@/components/tasks/TaskDetailDrawer';
-import { useTasks, TaskFilters } from '@/hooks/useTasks';
-import { KanbanBoard } from '@/components/tasks/KanbanBoard';
-import { useTeams } from '@/hooks/useTeams';
-import TeamSelector from '@/components/organization/TeamSelector';
-import MemberTabs from '@/components/organization/MemberTabs';
+import TaskList from '../../components/tasks/TaskList';
+import TaskCreateModal from '../../components/tasks/TaskCreateModal';
+import TaskDetailDrawer from '../../components/tasks/TaskDetailDrawer';
+import { useTasks, TaskFilters } from '../../hooks/useTasks';
+import { KanbanBoard } from '../../components/tasks/KanbanBoard';
+import { useTeams } from '../../hooks/useTeams';
+import TeamSelector from '../../components/organization/TeamSelector';
+import MemberTabs from '../../components/organization/MemberTabs';
 
 export default function MyTasksPage() {
   const {
@@ -132,15 +132,6 @@ export default function MyTasksPage() {
               Board
             </button>
           </div>
-        </div>
-
-        <div className="flex gap-3 items-center">
-          <button
-            onClick={() => setIsModalOpen(true)}
-            className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
-          >
-            + New Task
-          </button>
         </div>
       </div>
 
