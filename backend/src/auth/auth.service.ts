@@ -20,7 +20,7 @@ export class AuthService {
       password: hashedPassword,
       authProvider: 'password',
     });
-    const savedUser = (await this.userRepository.save(user)) as User;
+    const savedUser = (await this.userRepository.save(user) as unknown) as User;
     const { password, ...result } = savedUser;
     return result as Partial<User>;
   }
