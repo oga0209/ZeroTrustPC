@@ -1,4 +1,6 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+const API_BASE_URL = typeof window !== 'undefined' && window.location.origin !== 'http://localhost:3001'
+  ? ''
+  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000');
 
 export async function apiRequest<T>(
   endpoint: string,
@@ -12,7 +14,11 @@ export async function apiRequest<T>(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+  // If we are in a browser and the origin is not localhost,
+  // use a relative path to avoid CORS/Connection Refused issues in Codespaces.
+  const url = API_BASE_URL ? `${API_BASE_URL}${endpoint}` : endpoint;
+
+  const response = await fetch(url, {
     ...options,
     headers,
   });
