@@ -237,7 +237,7 @@ export default function Home() {
       />
 
       <TaskDetailDrawer
-        task={tasks.find(t => t.id === selectedTaskId)}
+        task={tasks.find(t => t.id === selectedTaskId) || null}
         isOpen={!!selectedTaskId}
         onClose={() => setSelectedTaskId(null)}
       />
