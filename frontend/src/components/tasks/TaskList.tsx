@@ -43,13 +43,13 @@ const TaskList = ({ tasks, onTaskClick, onToggleComplete, onCreateClick, onTrans
             <option>In Progress</option>
             <option>Done</option>
           </select>
-        </div >
-      </div >
+        </div>
+      </div>
       <div className="space-y-1">
         {tasks.length === 0 ? (
           <div className="text-center py-12 text-gray-500 border-2 border-dashed rounded-xl">
             No tasks found. Create one to get started!
-          </div >
+          </div>
         ) : (
           tasks.map(task => (
             <TaskItem
@@ -63,8 +63,8 @@ const TaskList = ({ tasks, onTaskClick, onToggleComplete, onCreateClick, onTrans
             />
           ))
         )}
-      </div >
-    </div >
+      </div>
+    </div>
   );
 };
 

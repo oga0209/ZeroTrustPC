@@ -79,7 +79,7 @@ const TaskCreateModal = ({ isOpen, onClose, onCreate }: TaskCreateModalProps) =>
           <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-500">
             <X size={20} />
           </button>
-        </div >
+        </div>
 
         <div className="p-6 space-y-6">
           {/* Task Title */}
@@ -93,11 +93,11 @@ const TaskCreateModal = ({ isOpen, onClose, onCreate }: TaskCreateModalProps) =>
                 placeholder="What needs to be done? (e.g. 'Finish report tomorrow #high')"
                 className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-slate-900 placeholder:text-slate-400"
               />
-            </div >
+            </div>
             <p className="text-[11px] text-slate-400 italic">
               Tip: Use #high, #medium, #low, or #urgent to set priority automatically.
             </p>
-          </div >
+          </div>
 
           {/* Task Description */}
           <div className="space-y-2">
@@ -112,7 +112,7 @@ const TaskCreateModal = ({ isOpen, onClose, onCreate }: TaskCreateModalProps) =>
               rows={3}
               className="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-slate-900 placeholder:text-slate-400 resize-none"
             />
-          </div >
+          </div>
 
           <div className="grid grid-cols-2 gap-4">
             {/* Priority Selection */}
@@ -134,13 +134,13 @@ const TaskCreateModal = ({ isOpen, onClose, onCreate }: TaskCreateModalProps) =>
                   ))}
                 </select>
                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
-                  <div className="border-l border-slate-200 h-4 mx-1"></div >
+                  <div className="border-l border-slate-200 h-4 mx-1"></div>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                   </svg>
-                </div >
-              </div >
-            </div >
+                </div>
+              </div>
+            </div>
 
             {/* Due Date Selection */}
             <div className="space-y-2">
@@ -154,9 +154,9 @@ const TaskCreateModal = ({ isOpen, onClose, onCreate }: TaskCreateModalProps) =>
                 onChange={(e) => setDueAt(e.target.value)}
                 className="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-white text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none transition-all"
               />
-            </div >
-          </div >
-        </div >
+            </div>
+          </div>
+        </div>
 
         <div className="flex items-center justify-between p-5 bg-slate-50 border-t border-slate-100">
           <button
@@ -184,9 +184,9 @@ const TaskCreateModal = ({ isOpen, onClose, onCreate }: TaskCreateModalProps) =>
           >
             Create Task
           </button>
-        </div >
-      </div >
-    </div >
+        </div>
+      </div>
+    </div>
   );
 };
 

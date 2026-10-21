@@ -43,7 +43,7 @@ export default function WorkspaceDetailPage() {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="w-10 h-10 animate-spin text-indigo-500" />
-      </div >
+      </div>
     );
   }
 
@@ -58,7 +58,7 @@ export default function WorkspaceDetailPage() {
         >
           Back to Workspaces
         </button>
-      </div >
+      </div>
     );
   }
 
@@ -76,11 +76,11 @@ export default function WorkspaceDetailPage() {
           <div className="flex items-center gap-4">
             <div className="p-3 bg-indigo-50 text-indigo-600 rounded-xl">
               <Building2 className="w-8 h-8" />
-            </div >
+            </div>
             <div>
               <h1 className="text-3xl font-bold text-slate-900">{workspace.name}</h1>
               <p className="text-slate-500 capitalize">{workspace.plan} Workspace</p>
-            </div >
+            </div>
           </div>
           <button
             onClick={() => setIsAddModalOpen(true)}
@@ -89,7 +89,7 @@ export default function WorkspaceDetailPage() {
             <UserPlus className="w-5 h-5" />
             Add Member
           </button>
-        </div >
+        </div>
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -115,11 +115,11 @@ export default function WorkspaceDetailPage() {
               <div className="flex justify-between">
                 <span className="text-slate-500">Created</span>
                 <span className="text-slate-900">{new Date(workspace.createdAt).toLocaleDateString()}</span>
-              </div >
+              </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Plan</span>
                 <span className="text-indigo-600 font-medium capitalize">{workspace.plan}</span>
-              </div >
+              </div>
             </div>
           </section>
         </aside>

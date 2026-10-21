@@ -25,15 +25,15 @@ const WorkspaceCard = ({ workspace }: WorkspaceCardProps) => {
         <div className="flex items-center gap-4">
           <div className="p-3 bg-indigo-50 text-indigo-600 rounded-lg group-hover:bg-indigo-100 transition-colors">
             <Building2 className="w-6 h-6" />
-          </div >
+          </div>
           <div>
             <h3 className="font-semibold text-slate-900">{workspace.name}</h3>
             <p className="text-xs text-slate-500 capitalize">{workspace.plan} plan</p>
-          </div >
-        </div >
+          </div>
+        </div>
         <ArrowRight className="w-5 h-5 text-slate-300 group-hover:text-indigo-500 transition-colors" />
-      </div >
-    </div >
+      </div>
+    </div>
   );
 };
 
@@ -63,7 +63,7 @@ export default function WorkspaceManagement() {
     return (
       <div className="flex items-center justify-center h-64">
         <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
-      </div >
+      </div>
     );
   }
 
@@ -72,7 +72,7 @@ export default function WorkspaceManagement() {
       <div className="flex flex-col items-center justify-center h-64 text-red-500">
         <AlertCircle className="w-8 h-8 mb-2" />
         <p>Failed to load workspaces.</p>
-      </div >
+      </div>
     );
   }
 
@@ -82,7 +82,7 @@ export default function WorkspaceManagement() {
         <div>
           <h1 className="text-3xl font-bold text-slate-900">Workspaces</h1>
           <p className="text-slate-500">Manage your organizations and teams.</p>
-        </div >
+        </div>
         <button
           onClick={() => setIsCreateModalOpen(true)}
           className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
@@ -90,13 +90,13 @@ export default function WorkspaceManagement() {
           <Plus className="w-5 h-5" />
           New Workspace
         </button>
-      </div >
+      </div>
 
       {workspaces.length === 0 ? (
         <div className="text-center py-20 bg-white rounded-xl border border-dashed border-slate-300">
           <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-4" />
           <p className="text-slate-500">You haven't created any workspaces yet.</p>
-        </div >
+        </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {workspaces.map((workspace) => (
@@ -105,7 +105,7 @@ export default function WorkspaceManagement() {
               workspace={workspace}
             />
           ))}
-        </div >
+        </div>
       )}
 
       {/* Simple Modal for Workspace Creation */}
@@ -126,7 +126,7 @@ export default function WorkspaceManagement() {
                   placeholder="e.g. Acme Corp"
                   autoFocus
                 />
-              </div >
+              </div>
               <div className="flex justify-end gap-3">
                 <button
                   type="button"
@@ -141,11 +141,11 @@ export default function WorkspaceManagement() {
                 >
                   Create
                 </button>
-              </div >
+              </div>
             </form>
-          </div >
-        </div >
+          </div>
+        </div>
       )}
-    </div >
+    </div>
   );
 }

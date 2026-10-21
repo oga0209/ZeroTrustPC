@@ -59,13 +59,13 @@ const TaskItem = ({ task, onClick, onToggleComplete, onTransfer, onMoodChange, o
           {task.mood && (
             <span className="text-xs text-gray-500">{task.mood}</span>
           )}
-        </div >
+        </div>
         <div className="flex items-center gap-3">
           <span className={`text-xs px-2 py-1 rounded-full font-semibold ${priorityColors[task.priority] || priorityColors.medium}`}>
             {task.priority}
           </span >
-        </div >
-      </div >
+        </div>
+      </div>
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
           <div className="flex items-center gap-1 text-xs text-gray-500">
@@ -97,10 +97,10 @@ const TaskItem = ({ task, onClick, onToggleComplete, onTransfer, onMoodChange, o
                 <ArrowRightLeft size={14} />
               </button>
             )}
-          </div >
-        </div >
-      </div >
-    </div >
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 

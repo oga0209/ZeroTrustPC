@@ -37,13 +37,13 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
         <div className="flex items-center gap-2 mb-4">
           <UserPlus className="w-5 h-5 text-indigo-600" />
           <h2 className="text-xl font-semibold">Add Member</h2>
-        </div >
+        </div>
 
         {isSuccess ? (
           <div className="flex flex-col items-center justify-center py-8 text-green-600">
             <CheckCircle2 className="w-12 h-12 mb-2" />
             <p className="font-medium">Member added successfully!</p>
-          </div >
+          </div>
         ) : (
           <form onSubmit={handleSubmit}>
             <div className="mb-4">
@@ -53,7 +53,7 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-slate-400" />
-                </div >
+                </div>
                 <input
                   id="email"
                   type="email"
@@ -63,8 +63,8 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
-              </div >
-            </div >
+              </div>
+            </div>
 
             <div className="mb-6">
               <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -79,7 +79,7 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
                 <option value="member">Member</option>
                 <option value="guest">Guest</option>
               </select>
-            </div >
+            </div>
 
             <div className="flex justify-end gap-3">
               <button
@@ -97,10 +97,10 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
                 {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                 Add Member
               </button>
-            </div >
+            </div>
           </form>
-        </div >
-      </div >
-    </div >
+        </div>
+      </div>
+    </div>
   );
 }
