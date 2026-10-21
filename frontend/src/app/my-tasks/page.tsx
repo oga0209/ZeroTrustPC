@@ -133,6 +133,14 @@ export default function MyTasksPage() {
             </button>
           </div >
         </div >
+
+        <button
+          onClick={() => setIsCreateModalOpen(true)}
+          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
+        >
+          <Plus className="w-5 h-5" />
+          Create Task
+        </button>
       </header>
 
       <div className="max-w-6xl mx-auto">
@@ -142,13 +150,6 @@ export default function MyTasksPage() {
               <h2 className="text-xl font-semibold text-slate-800">
                 {viewMode === 'list' ? 'Tasks' : 'Kanban Board'} ({personalTasks.length})
               </h2>
-              <button
-                onClick={() => setIsCreateModalOpen(true)}
-                className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
-              >
-                <Plus className="w-5 h-5" />
-                Create Task
-              </button>
             </div>
 
             {viewMode === 'list' ? (
@@ -169,14 +170,14 @@ export default function MyTasksPage() {
                 onCreateClick={() => setIsCreateModalOpen(true)}
               />
             )}
-          </div>
+          </div >
         ) : (
           <div className="flex flex-col items-center justify-center py-20 text-slate-400 bg-white rounded-xl border border-dashed">
             <AlertCircle className="w-12 h-12 mb-4" />
             <p>No tasks assigned to you yet.</p>
-          </div>
+          </div >
         )}
-      </div>
+      </div >
 
       <TaskCreateModal
         isOpen={isCreateModalOpen}
@@ -189,6 +190,6 @@ export default function MyTasksPage() {
         isOpen={!!selectedTaskId}
         onClose={() => setSelectedTaskId(null)}
       />
-    </div>
+    </div >
   );
 }
