@@ -32,16 +32,18 @@ ZeroTrustPC is a task management application with a focus on team collaboration 
 - [x] **Infrastructure & DevOps**
   - Docker Compose orchestration (PostgreSQL, Redis, Backend, Frontend)
   - Deployment Runbook & Documentation
-- [x] **Step 6: Final Deployment & Production Readiness**
+- [x] **Step 6: Final Deployment & Production Readiness (Sub-tasks)**
   - CI/CD Pipeline (GitHub Actions)
   - Environment Variable Configuration (Production)
   - Deployment Strategy (Documentation)
+  - Fix Backend Build Errors in Docker
 
 ### 🚧 In Progress
 - [ ] **Step 7: Advanced Features & Polish**
   - Real-time notifications (WebSockets)
   - Search & Filtering refinement
   - Advanced Task Analytics
+
 
 ## 📝 Notes
 - The project currently uses `@dnd-kit` for Kanban functionality.
