@@ -1,223 +1,275 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import TaskList from '../../components/tasks/TaskList';
-import TaskCreateModal from '../../components/tasks/TaskCreateModal';
-import TaskDetailDrawer from '../../components/tasks/TaskDetailDrawer';
-import { useTasks, TaskFilters } from '../../hooks/useTasks';
-import KanbanBoard from '../../components/tasks/KanbanBoard';
-import { useTeams } from '../../hooks/useTeams';
-import TeamSelector from '../../components/organization/TeamSelector';
-import MemberTabs from '../../components/organization/MemberTabs';
+import React, { useEffect, useCallback, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useTasks } from '@/hooks/useTasks';
+import { useAuth } from '@/hooks/useAuth';
+import TaskList from '@/components/tasks/TaskList';
+import TaskCreateModal from '@/components/tasks/TaskCreateModal';
+import TaskDetailDrawer from '@/components/tasks/TaskDetailDrawer';
+import KanbanBoard from '@/components/tasks/KanbanBoard';
+import TaskSearch from '@/components/tasks/TaskSearch';
+import { Calendar, Clock, AlertCircle, LayoutList, LayoutGrid } from 'lucide-react';
+import { apiRequest } from '@/lib/api';
+import { useTeams } from '@/hooks/useTeams';
 
 export default function MyTasksPage() {
-  const {
-    tasks,
-    isLoading: isTasksLoading,
-    error,
-    fetchTasks,
-    toggleTaskCompletion,
-  } = useTasks();
+  const { user, isLoading: authLoading } = useAuth();
+  const router = useRouter();
+  const { fetchTasks, tasks, isLoading: isTasksLoading, error, updateTask, transferTask, nudgeTask, createTask } = useTasks();
+  const { teams, members, isLoading: isTeamsLoading, fetchTeams, fetchTeamMembers } = useTeams();
 
-  const {
-    teams,
-    members,
-    isLoading: isTeamsLoading,
-    fetchTeams,
-    fetchTeamMembers,
-  } = useTeams();
-
-  // For demonstration, we use a dummy workspace ID.
-  // In a real app, this would be retrieved from auth context or a URL parameter.
-  const [workspaceId] = useState<string>('dummy-workspace-id');
-
+  const [workspaceId, setWorkspaceId] = useState<string | null>(null);
+  const [isWorkspaceLoading, setIsWorkspaceLoading] = useState(true);
+  const [todayTasks, setTodayTasks] = useState<any[]>([]);
+  const [weekTasks, setWeekTasks] = useState<any[]>([]);
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
   const [selectedMemberId, setSelectedMemberId] = useState<string | null>(null);
-
-  const [viewMode, setViewMode] = useState<'list' | 'board'>('list');
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<'list' | 'kanban'>('list');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
-  // 1. Fetch teams when workspaceId is available
+  // 1. Fetch Workspace ID as soon as user is loaded
+  useEffect(() => {
+    const fetchWorkspace = async () => {
+      if (user) {
+        try {
+          const workspaces = await apiRequest<any[]>('/organization/workspaces');
+          if (workspaces && workspaces.length > 0) {
+            setWorkspaceId(workspaces[0].id);
+          }
+        } catch (err) {
+          console.error('Failed to fetch workspace:', err);
+        } finally {
+          setIsWorkspaceLoading(false);
+        }
+      }
+    };
+    fetchWorkspace();
+  }, [user]);
+
+  // 2. Fetch teams when workspaceId is available
   useEffect(() => {
     if (workspaceId) {
       fetchTeams(workspaceId);
     }
   }, [workspaceId, fetchTeams]);
 
-  // 2. Fetch members when team is selected
+  // 3. Fetch members when team is selected
   useEffect(() => {
     if (selectedTeamId) {
       fetchTeamMembers(selectedTeamId);
-      // When team changes, reset selected member to "All Members" (null)
       setSelectedMemberId(null);
     }
   }, [selectedTeamId, fetchTeamMembers]);
 
-  // 3. Fetch tasks.
-  // Left pane: personal tasks (scope: 'me')
-  // Right pane: team member tasks (scope: 'teams', assigneeId: selectedMemberId)
+  // 4. Fetch tasks when workspaceId is available
+  const loadAllTasks = useCallback(async () => {
+    if (!workspaceId) return;
+    try {
+      const [todayData, weekData] = await Promise.all([
+        fetchTasks({ focus: 'today', scope: 'combined' }),
+        fetchTasks({ focus: 'week', scope: 'combined' }),
+      ]);
+      setTodayTasks(todayData);
+      setWeekTasks(weekData);
+    } catch (err) {
+      console.error('Failed to load focus views:', err);
+    }
+  }, [fetchTasks, workspaceId]);
+
   useEffect(() => {
-    // For the purpose of this demo, we are essentially always in a 'combined' or 'teams' context
-    // but we will simulate the split view by fetching 'teams' scope for the right pane.
-    // In a real implementation, we might want two separate fetch calls or a smarter backend.
-    fetchTasks({ scope: 'combined' });
-  }, [fetchTasks]);
+    if (user && !isWorkspaceLoading && workspaceId) {
+      loadAllTasks();
+    }
+  }, [user, isWorkspaceLoading, workspaceId, loadAllTasks]);
 
-  // Filter tasks for the UI based on panes
-  // Left Pane: My own tasks
-  const personalTasks = tasks.filter(t => t.assigneeId === 'current-user-id'); // Dummy ID logic
-
-  // Right Pane: Team member tasks
-  const teamTasks = selectedMemberId
-    ? tasks.filter(t => t.assigneeId === selectedMemberId)
-    : tasks.filter(t => t.workspaceId === workspaceId); // Or all tasks in the team/workspace
-
-  const handleCreateTask = async (taskData: any) => {
+  const handleMoodChange = async (taskId: string, mood: string) => {
     try {
-      const res = await fetch('/api/v1/tasks', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...taskData }),
-      });
-      if (!res.ok) throw new Error('Failed to create task');
-      await fetchTasks({ scope: 'combined' });
-    } catch (error) {
-      console.error('Failed to create task:', error);
+      await updateTask(taskId, { mood });
+      await loadAllTasks();
+    } catch (err) {
+      console.error('Failed to update mood', err);
     }
   };
 
-  const handleUpdateTask = async (updatedTask: any) => {
-    if (!selectedTaskId) return;
+  const handleTransfer = async (taskId: string) => {
+    const targetUserId = 'user-1';
     try {
-      const res = await fetch(`/api/v1/tasks/${selectedTaskId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updatedTask),
-      });
-      if (!res.ok) throw new Error('Failed to update task');
-      await fetchTasks({ scope: 'combined' });
-    } catch (error) {
-      console.error('Failed to update task:', error);
+      await transferTask(taskId, targetUserId);
+      await loadAllTasks();
+    } catch (err) {
+      alert('Failed to transfer task');
     }
   };
 
-  const selectedTask = tasks.find(t => t.id === selectedTaskId) || null;
+  const handleNudge = async (taskId: string) => {
+    try {
+      await nudgeTask(taskId);
+      alert('Nudge sent!');
+    } catch (err) {
+      alert('Failed to nudge task');
+    }
+  };
 
-  if (isTasksLoading && isTeamsLoading) {
+  const handleCreateTask = async (newTaskData: any) => {
+    try {
+      await createTask(newTaskData);
+      await loadAllTasks();
+    } catch (err) {
+      console.error('Failed to create task', err);
+      alert('Failed to create task');
+    }
+  };
+
+  const handleTaskMove = async (taskId: string, target: { status?: string; prevId?: string | null; nextId?: string | null }) => {
+    if (target.status) {
+      try {
+        await updateTask(taskId, { status: target.status });
+        await loadAllTasks();
+      } catch (err) {
+        console.error('Failed to move task status', err);
+        alert('Failed to move task');
+      }
+    }
+  };
+
+  const updateTaskPosition = async (id: string, prevId: string | null, nextId: string | null) => {
+    console.warn("updateTaskPosition called but not implemented");
+  };
+
+  if (authLoading || isWorkspaceLoading || (isTasksLoading && tasks.length === 0)) {
     return <div className="flex items-center justify-center h-screen text-gray-500">Loading...</div>;
+  }
+
+  if (!user) {
+    return null;
   }
 
   if (error) {
     return <div className="flex items-center justify-center h-screen text-red-500">Error: {error.message}</div>;
   }
 
+  const personalTasks = tasks.filter(t => t.assigneeId === user.id);
+  const teamTasks = tasks.filter(t => t.workspaceId === workspaceId);
+
   return (
-    <div className="flex flex-col h-screen bg-gray-50 overflow-hidden">
-      {/* Header */}
-      <div className="h-16 px-6 flex justify-between items-center bg-white border-b shrink-0">
-        <div className="flex gap-4 items-center">
-          <h1 className="text-2xl font-bold">My Tasks</h1>
-          <div className="flex bg-gray-100 p-1 rounded-lg">
+    <div className="min-h-screen bg-gray-50 p-8">
+      <header className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Good Morning, {user.name}!</h1>
+          <p className="text-slate-500">Here's what you have on your plate for today and this week.</p>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <TaskSearch onTaskClick={(id: string) => setSelectedTaskId(id)} />
+
+          <div className="flex items-center bg-white rounded-xl p-1 border border-slate-200 shadow-sm w-fit">
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-1 text-sm rounded-md transition-all ${viewMode === 'list' ? 'bg-white shadow-sm font-medium' : 'text-gray-500 hover:text-gray-700'}`}
+              className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all ${
+                viewMode === 'list' ? 'bg-indigo-50 text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              }`}
             >
+              <LayoutList size={18} />
               List
             </button>
             <button
-              onClick={() => setViewMode('board')}
-              className={`px-3 py-1 text-sm rounded-md transition-all ${viewMode === 'board' ? 'bg-white shadow-sm font-medium' : 'text-gray-500 hover:text-gray-700'}`}
+              onClick={() => setViewMode('kanban')}
+              className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all ${
+                viewMode === 'kanban' ? 'bg-indigo-50 text-indigo-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
+              }`}
             >
-              Board
+              <LayoutGrid size={18} />
+              Kanban
             </button>
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* Main Split View */}
-      <div className="flex flex-1 overflow-hidden">
-        {/* Left Pane: Personal Tasks */}
-        <div className="w-1/2 border-r flex flex-col bg-white overflow-hidden">
-          <div className="px-6 py-3 border-b bg-gray-50/50">
-            <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Personal Tasks</h2>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <section className="bg-white rounded-xl shadow-sm border p-6">
+          <div className="flex items-center gap-2 mb-6 text-blue-600">
+            <Clock className="w-5 h-5" />
+            <h2 className="text-xl font-semibold">Today's Focus</h2>
           </div>
-          <div className="flex-1 overflow-y-auto p-6">
-            {viewMode === 'list' ? (
+
+          {todayTasks.length > 0 ? (
+            viewMode === 'list' ? (
               <TaskList
-                tasks={personalTasks}
-                onTaskClick={(id) => setSelectedTaskId(id)}
-                onToggleComplete={toggleTaskCompletion}
-                onCreateClick={() => setIsModalOpen(true)}
+                tasks={todayTasks}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
+                onToggleComplete={(id: string) => {}}
+                onCreateClick={() => setIsCreateModalOpen(true)}
+                onTransfer={handleTransfer}
+                onMoodChange={handleMoodChange}
               />
             ) : (
-              <KanbanBoard tasks={personalTasks} />
-            )}
-          </div>
-        </div>
-
-        {/* Right Pane: Team Workspace */}
-        <div className="w-1/2 flex flex-col bg-white overflow-hidden">
-          <div className="px-6 py-3 border-b bg-gray-50/50">
-            <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wider">Team Workspace</h2>
-          </div>
-
-          {/* Team Selector & Member Tabs */}
-          <div className="px-6 py-4 border-b shrink-0 bg-white">
-            <TeamSelector
-              teams={teams}
-              selectedTeamId={selectedTeamId}
-              onTeamSelect={setSelectedTeamId}
-              isLoading={isTeamsLoading}
-            />
-            <div className="mt-4">
-              <MemberTabs
-                members={members}
-                selectedMemberId={selectedMemberId}
-                onMemberSelect={setSelectedMemberId}
-                isLoading={isTeamsLoading}
+              <KanbanBoard
+                tasks={todayTasks}
+                onTaskMove={handleTaskMove}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
+                onCreateClick={() => setIsCreateModalOpen(true)}
               />
+            )
+          ) : (
+            <div className="flex flex-col items-center justify-center py-12 text-slate-400">
+              <p>No tasks due today. Enjoy your day!</p>
             </div>
+          )}
+        </section>
+
+        <section className="bg-white rounded-xl shadow-sm border p-6">
+          <div className="flex items-center gap-2 mb-6 text-indigo-600">
+            <Calendar className="w-5 h-5" />
+            <h2 className="text-xl font-semibold">Up Coming This Week</h2>
           </div>
 
-          {/* Member Task Content */}
-          <div className="flex-1 overflow-y-auto p-6">
-            {teamTasks.length > 0 ? (
-              viewMode === 'list' ? (
-                <TaskList
-                  tasks={teamTasks}
-                  onTaskClick={(id) => setSelectedTaskId(id)}
-                  onToggleComplete={toggleTaskCompletion}
-                  onCreateClick={() => setIsModalOpen(true)}
-                />
-              ) : (
-                <KanbanBoard tasks={teamTasks} />
-              )
+          {weekTasks.length > 0 ? (
+            viewMode === 'list' ? (
+              <TaskList
+                tasks={weekTasks}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
+                onToggleComplete={(id: string) => {}}
+                onCreateClick={() => setIsCreateModalOpen(true)}
+                onTransfer={handleTransfer}
+                onMoodChange={handleMoodChange}
+              />
             ) : (
-              <div className="flex flex-col items-center justify-center h-full text-gray-400 space-y-2">
-                <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.996-2.001V7a2 2 0 00-2-2H5a2 2 0 00-2 2v11a2 2 0 002 2H5" />
-                </svg>
-                <p>Select a team and member to view their tasks.</p>
-              </div>
-            )}
-          </div>
-        </div>
+              <KanbanBoard
+                tasks={weekTasks}
+                onTaskMove={handleTaskMove}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
+                onCreateClick={() => setIsCreateModalOpen(true)}
+              />
+            )
+          ) : (
+            <div className="flex flex-col items-center justify-center py-12 text-slate-400">
+              <p>No tasks scheduled for this week.</p>
+            </div>
+          )}
+        </section>
       </div>
+
+      {tasks.some(t => t.dueAt && new Date(t.dueAt) < new Date() && !t.completedAt) && (
+        <div className="mt-8 bg-red-50 border border-red-100 rounded-xl p-4 flex items-center gap-3 text-red-700">
+          <AlertCircle className="w-5 h-5" />
+          <p className="text-sm font-medium">You have several overdue tasks. Please review them in "My Tasks".</p>
+        </div>
+      )}
 
       <TaskCreateModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
         onCreate={handleCreateTask}
       />
 
       <TaskDetailDrawer
+        task={tasks.find(t => t.id === selectedTaskId) || null}
         isOpen={!!selectedTaskId}
-        task={selectedTask}
         onClose={() => setSelectedTaskId(null)}
         onSave={handleUpdateTask}
       />
     </div>
   );
 }
-
