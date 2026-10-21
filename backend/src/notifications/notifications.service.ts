@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Notification } from './entities/notification.entity';
+import { Notification, NotificationType } from './entities/notification.entity';
 
 @Injectable()
 export class NotificationsService {
@@ -17,7 +17,7 @@ export class NotificationsService {
       taskId,
       payload,
     });
-    return await this.notificationRepository.save(notification) as Notification;
+    return (await this.notificationRepository.save(notification)) as Notification;
   }
 
   async findByUserId(userId: string, limit = 50, cursor?: string): Promise<{notifications: Notification[], nextCursor: string | null}> {
