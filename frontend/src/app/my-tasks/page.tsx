@@ -5,7 +5,7 @@ import TaskList from '../../components/tasks/TaskList';
 import TaskCreateModal from '../../components/tasks/TaskCreateModal';
 import TaskDetailDrawer from '../../components/tasks/TaskDetailDrawer';
 import { useTasks, TaskFilters } from '../../hooks/useTasks';
-import { KanbanBoard } from '../../components/tasks/KanbanBoard';
+import KanbanBoard from '../../components/tasks/KanbanBoard';
 import { useTeams } from '../../hooks/useTeams';
 import TeamSelector from '../../components/organization/TeamSelector';
 import MemberTabs from '../../components/organization/MemberTabs';

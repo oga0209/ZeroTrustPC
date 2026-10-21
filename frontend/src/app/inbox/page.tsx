@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { CheckCircle, Clock, Trash2 } from 'lucide-react';
+import { CheckCircle, Clock, Trash2, MessageSquare } from 'lucide-react';
 
 export default function InboxPage() {
   const [notifications, setNotifications] = useState<any[]>([]);
