@@ -291,3 +291,4 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
 };
 
 export default TaskDetailDrawer;
+

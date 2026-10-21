@@ -99,7 +99,7 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
               </button>
             </div>
           </form>
-        </div>
+        )}
       </div>
     </div>
   );

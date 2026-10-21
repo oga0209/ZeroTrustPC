@@ -231,3 +231,4 @@ const KanbanBoard = ({ tasks, onTaskMove, onTaskClick, onCreateClick }: any) => 
 };
 
 export default KanbanBoard;
+
