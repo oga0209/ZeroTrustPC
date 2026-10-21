@@ -58,8 +58,10 @@ export default function MyTasksPage() {
   };
 
   const handleCreateTask = async (newTaskData: any) => {
+    const workspaceId = personalTasks.length > 0 ? personalTasks[0].workspaceId : null;
+
     if (!workspaceId) {
-      alert('No active workspace selected.');
+      alert('No workspace found. Please ensure you are part of a workspace to create tasks.');
       return;
     }
     try {
