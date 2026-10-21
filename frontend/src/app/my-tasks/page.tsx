@@ -9,7 +9,7 @@ import TaskCreateModal from '@/components/tasks/TaskCreateModal';
 import TaskDetailDrawer from '@/components/tasks/TaskDetailDrawer';
 import KanbanBoard from '@/components/tasks/KanbanBoard';
 import TaskSearch from '@/components/tasks/TaskSearch';
-import { LayoutList, LayoutGrid, AlertCircle } from 'lucide-react';
+import { Calendar, Clock, AlertCircle, LayoutList, LayoutGrid, Plus } from 'lucide-react';
 
 export default function MyTasksPage() {
   const { user, isLoading: authLoading } = useAuth();
@@ -40,7 +40,7 @@ export default function MyTasksPage() {
   };
 
   const handleTransfer = async (taskId: string) => {
-    const targetUserId = 'user-1'; // Placeholder
+    const targetUserId = 'user-1'; // This would ideally be a selected user in a real app
     try {
       await transferTask(taskId, targetUserId);
     } catch (err) {
@@ -60,6 +60,7 @@ export default function MyTasksPage() {
   const handleCreateTask = async (newTaskData: any) => {
     try {
       await createTask(newTaskData);
+      await fetchTasks();
     } catch (err) {
       console.error('Failed to create task', err);
       alert('Failed to create task');
@@ -70,6 +71,7 @@ export default function MyTasksPage() {
     if (target.status) {
       try {
         await updateTask(taskId, { status: target.status });
+        await fetchTasks();
       } catch (err) {
         console.error('Failed to move task status', err);
         alert('Failed to move task');
@@ -77,14 +79,8 @@ export default function MyTasksPage() {
     }
   };
 
-  const handleUpdateTask = async (updatedTask: any) => {
-    if (!selectedTaskId) return;
-    try {
-      await updateTask(selectedTaskId, updatedTask);
-    } catch (err) {
-      console.error('Failed to update task', err);
-      alert('Failed to update task');
-    }
+  const updateTaskPosition = async (id: string, prevId: string | null, nextId: string | null) => {
+    console.warn("updateTaskPosition called but not implemented");
   };
 
   if (authLoading) {
@@ -103,15 +99,14 @@ export default function MyTasksPage() {
     return <div className="flex items-center justify-center h-screen text-red-500">Error: {error.message}</div>;
   }
 
-  // Filter tasks assigned to the current user
-  const myTasks = tasks.filter(t => t.assigneeId === user.id);
+  const personalTasks = tasks.filter(t => t.assigneeId === user.id);
 
   return (
     <div className="min-h-screen bg-gray-50 p-8">
       <header className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900">My Tasks</h1>
-          <p className="text-slate-500">Tasks assigned specifically to you.</p>
+          <p className="text-slate-500">All your assigned tasks in one place.</p>
         </div>
 
         <div className="flex items-center gap-4">
@@ -140,31 +135,27 @@ export default function MyTasksPage() {
         </div >
       </header>
 
-      <div className="mb-6">
-        {myTasks.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-slate-400 bg-white rounded-xl border border-dashed">
-            <AlertCircle className="w-12 h-12 mb-4" />
-            <p>No tasks assigned to you yet.</p>
-          </div >
-        ) : (
+      <div className="max-w-6xl mx-auto">
+        {personalTasks.length > 0 ? (
           <div className="bg-white rounded-xl shadow-sm border p-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-xl font-semibold text-slate-800">
-                {viewMode === 'list' ? 'Task List' : 'Kanban Board'} ({myTasks.length})
+                {viewMode === 'list' ? 'Tasks' : 'Kanban Board'} ({personalTasks.length})
               </h2>
               <button
                 onClick={() => setIsCreateModalOpen(true)}
-                className="text-sm bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+                className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
               >
-                + Create New Task
+                <Plus className="w-5 h-5" />
+                Create Task
               </button>
             </div>
 
             {viewMode === 'list' ? (
               <TaskList
-                tasks={myTasks}
+                tasks={personalTasks}
                 onTaskClick={(id: string) => setSelectedTaskId(id)}
-                onToggleComplete={() => {}}
+                onToggleComplete={(id: string) => {}}
                 onCreateClick={() => setIsCreateModalOpen(true)}
                 onTransfer={handleTransfer}
                 onMoodChange={handleMoodChange}
@@ -172,15 +163,20 @@ export default function MyTasksPage() {
               />
             ) : (
               <KanbanBoard
-                tasks={myTasks}
+                tasks={personalTasks}
                 onTaskMove={handleTaskMove}
                 onTaskClick={(id: string) => setSelectedTaskId(id)}
                 onCreateClick={() => setIsCreateModalOpen(true)}
               />
             )}
-          </div >
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center py-20 text-slate-400 bg-white rounded-xl border border-dashed">
+            <AlertCircle className="w-12 h-12 mb-4" />
+            <p>No tasks assigned to you yet.</p>
+          </div>
         )}
-      </div >
+      </div>
 
       <TaskCreateModal
         isOpen={isCreateModalOpen}
@@ -192,8 +188,7 @@ export default function MyTasksPage() {
         task={tasks.find(t => t.id === selectedTaskId) || null}
         isOpen={!!selectedTaskId}
         onClose={() => setSelectedTaskId(null)}
-        onSave={handleUpdateTask}
       />
-    </div >
+    </div>
   );
 }
