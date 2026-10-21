@@ -49,16 +49,12 @@ const priorityColors: Record<string, string> = {
 const SortableTaskItem = ({
   task,
   onTaskClick,
-  attributes,
-  listeners,
-  setNodeRef,
   style,
-  isDragging
 }: any) => {
   const {
-    setNodeRef,
     attributes,
     listeners,
+    setNodeRef,
     transform,
     transition,
     isDragging,
@@ -79,23 +75,23 @@ const SortableTaskItem = ({
         <div className="flex items-center gap-3">
           <div {...attributes} {...listeners} className="cursor-grab text-slate-300 hover:text-slate-500">
             <GripVertical size={16} />
-          </div >
+          </div>
           <div className="flex flex-col">
             <span className={`text-sm font-medium ${task.status === 'done' ? 'line-through text-gray-400' : 'text-gray-700'}`}>
               {task.title}
-            </span >
+            </span>
             {task.mood && (
               <span className="text-xs text-gray-500">{task.mood}</span>
             )}
-          </div >
-        </div >
+          </div>
+        </div>
         <div className="flex items-center gap-3">
           <span className={`text-xs px-2 py-1 rounded-full font-semibold ${priorityColors[task.priority] || priorityColors.medium}`}>
             {task.priority}
-          </span >
-        </div >
-      </div >
-    </div >
+          </span>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -107,9 +103,9 @@ const Column = ({ id, title, tasks, onTaskMove, onTaskClick }: ColumnProps) => {
           {title}
           <span className="text-xs font-normal text-slate-400 bg-slate-200 px-2 py-0.5 rounded-full">
             {tasks.length}
-          </span >
-        </h3 >
-      </div >
+          </span>
+        </h3>
+      </div>
 
       <div className="flex-1 space-y-2 min-h-[200px]">
         <SortableContext items={tasks.map(t => t.id)} strategy={verticalListSortingStrategy}>
@@ -118,16 +114,12 @@ const Column = ({ id, title, tasks, onTaskMove, onTaskClick }: ColumnProps) => {
               key={task.id}
               task={task}
               onTaskClick={onTaskClick}
-              attributes={{}}
-              listeners={{}}
-              setNodeRef={() => {}}
               style={{}}
-              isDragging={false}
             />
           ))}
         </SortableContext>
-      </div >
-    </div >
+      </div>
+    </div>
   );
 };
 
@@ -223,18 +215,18 @@ const KanbanBoard = ({ tasks, onTaskMove, onTaskClick, onCreateClick }: any) => 
               onTaskClick={onTaskClick}
             />
           ))}
-        </div >
+        </div>
         <DragOverlay>
           {activeId ? (
             <div className="p-3 bg-white border rounded-lg shadow-xl opacity-90 cursor-grabbing">
               <div className="text-sm font-medium text-slate-700">
                 {tasks.find((t: any) => t.id === activeId)?.title}
-              </div >
-            </div >
+              </div>
+            </div>
           ) : null}
         </DragOverlay>
       </DndContext>
-    </div >
+    </div>
   );
 };
 

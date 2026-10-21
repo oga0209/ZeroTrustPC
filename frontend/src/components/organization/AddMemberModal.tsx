@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Plus, UserPlus, Loader2, CheckCircle2 } from 'lucide-react';
+import { Plus, UserPlus, Loader2, CheckCircle2, Mail } from 'lucide-react';
 
 interface AddMemberModalProps {
   onClose: () => void;
@@ -50,15 +50,20 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
               <label className="block text-sm font-medium text-slate-700 mb-1">
                 Email Address
               </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                placeholder="user@example.com"
-                autoFocus
-              />
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail className="h-5 w-5 text-slate-400" />
+                </div >
+                <input
+                  id="email"
+                  type="email"
+                  required
+                  className="block w-full pl-10 pr-3 py-3 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  placeholder="user@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div >
             </div >
 
             <div className="mb-6">
@@ -96,6 +101,6 @@ export default function AddMemberModal({ onClose, onAdd }: AddMemberModalProps) 
           </form>
         </div >
       </div >
-    </div>
+    </div >
   );
 }
