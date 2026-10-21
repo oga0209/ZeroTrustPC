@@ -7,17 +7,19 @@ import { useWorkspaces } from '@/hooks/useWorkspaces';
 import { useTeams } from '@/hooks/useTeams';
 import TeamSelector from '@/components/organization/TeamSelector';
 import CreateTeamModal from '@/components/organization/CreateTeamModal';
+import AddMemberModal from '@/components/organization/AddMemberModal';
 import { Users, Loader2, AlertCircle, Plus } from 'lucide-react';
 
 export default function TeamsPage() {
   const { user, isLoading: authLoading } = useAuth();
   const router = useRouter();
   const { workspaces, isLoading: workspacesLoading, fetchWorkspaces } = useWorkspaces();
-  const { teams, members, isLoading: teamsLoading, fetchTeams, fetchTeamMembers, createTeam } = useTeams();
+  const { teams, members, isLoading: teamsLoading, fetchTeams, fetchTeamMembers, createTeam, addMember } = useTeams();
 
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
   const [workspaceId, setWorkspaceId] = useState<string | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
   // 1. Fetch workspaces
   useEffect(() => {
@@ -53,6 +55,13 @@ export default function TeamsPage() {
     await createTeam(workspaceId, name);
     // Refresh teams list
     await fetchTeams(workspaceId);
+  };
+
+  const handleAddMember = async (email: string, role: string) => {
+    if (!selectedTeamId) return;
+    await addMember(selectedTeamId, email);
+    // Refresh members list
+    await fetchTeamMembers(selectedTeamId);
   };
 
   if (authLoading) {
@@ -122,6 +131,13 @@ export default function TeamsPage() {
                   {members.length} Members
                 </span>
               )}
+              <button
+                onClick={() => setIsAddModalOpen(true)}
+                className="text-sm bg-indigo-600 text-white px-3 py-1.5 rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-1"
+              >
+                <Plus className="w-4 h-4" />
+                Add Member
+              </button>
             </div>
 
             {members.length > 0 ? (
@@ -161,6 +177,12 @@ export default function TeamsPage() {
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         onCreate={handleCreateTeam}
+      />
+
+      <AddMemberModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onAdd={handleAddMember}
       />
     </div >
   );
