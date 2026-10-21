@@ -75,6 +75,14 @@ export class OrganizationController {
     return this.orgService.addMemberToWorkspace(workspaceId, body.email, body.role);
   }
 
+  @Post('teams/:id/members')
+  async addMemberToTeam(
+    @Param('id') teamId: string,
+    @Body() body: { email: string },
+  ) {
+    return this.orgService.addMemberToTeam(teamId, body.email);
+  }
+
   @Patch('workspaces/:id/members/:userId')
   async updateMemberRole(
     @Param('id') workspaceId: string,

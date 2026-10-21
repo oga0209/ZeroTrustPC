@@ -102,6 +102,20 @@ export class OrganizationService {
     return (await this.workspaceMemberRepository.save(member)) as WorkspaceMember;
   }
 
+  async addMemberToTeam(teamId: string, email: string): Promise<TeamMember> {
+    const user = await this.userRepository.findOne({ where: { email } });
+    if (!user) throw new NotFoundException(`User with email ${email} not found`);
+
+    const team = await this.teamRepository.findOne({ where: { id: teamId } });
+    if (!team) throw new NotFoundException('Team not found');
+
+    const member = this.teamMemberRepository.create({
+      teamId,
+      userId: user.id,
+    });
+    return (await this.teamMemberRepository.save(member)) as TeamMember;
+  }
+
   async updateMemberRole(workspaceId: string, userId: string, role: string): Promise<WorkspaceMember> {
     const member = await this.workspaceMemberRepository.findOne({
       where: { workspaceId, userId },

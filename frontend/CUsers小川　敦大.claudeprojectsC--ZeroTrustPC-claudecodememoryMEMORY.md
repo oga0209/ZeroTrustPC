@@ -1,0 +1,2 @@
+- [fix-add-member-payload-email](fix-add-member-payload-email.md) — Fixed TypeScript error in frontend by updating AddMemberPayload to use email instead of userId
+- [fix-my-tasks-routing-duplication](fix-my-tasks-routing-duplication.md) — Fixed routing issue where Home and My Tasks showed the same page
