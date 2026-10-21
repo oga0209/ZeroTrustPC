@@ -225,9 +225,13 @@ export default function Home() {
         </section>
       </div>
 
-      <div className="mt-8 bg-red-50 border border-red-100 rounded-xl p-4 flex items-center gap-3 text-red-700">
-        <AlertCircle className="w-5 h-5" />
-        <p className="text-sm font-medium">You have several overdue tasks. Please review them in "My Tasks".</p>
+      <div className="mt-8">
+        {tasks.some(task => task.dueAt && new Date(task.dueAt) < new Date() && !task.completedAt) && (
+          <div className="bg-red-50 border border-red-100 rounded-xl p-4 flex items-center gap-3 text-red-700">
+            <AlertCircle className="w-5 h-5" />
+            <p className="text-sm font-medium">You have several overdue tasks. Please review them in "My Tasks".</p>
+          </div>
+        )}
       </div>
 
       <TaskCreateModal
