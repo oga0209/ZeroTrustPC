@@ -3,7 +3,7 @@ import { Comment } from './comment.entity';
 import { User } from '../../auth/entities/user.entity';
 
 @Entity('tasks')
-@Index('idx_tasks_unified', ['assigneeId', 'status', 'dueAt'], { where: '"deleted_at" IS NULL' })
+@Index('idx_tasks_unified', ['assigneeId', 'status', 'dueAt'], { where: '"deletedAt" IS NULL' })
 @Index('idx_tasks_workspace_project', ['workspaceId', 'projectId'])
 @Index('idx_tasks_parent', ['parentId'])
 export class Task {
