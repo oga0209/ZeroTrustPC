@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useCallback } from 'react';
 import { apiRequest } from '@/lib/api';
 
@@ -49,6 +51,25 @@ export function useTeams() {
     }
   }, []);
 
+  const createTeam = async (workspaceId: string, name: string) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const newTeam = await apiRequest<Team>(`/organization/teams`, {
+        method: 'POST',
+        body: JSON.stringify({ workspaceId, name }),
+      });
+      setTeams((prev) => [...prev, newTeam]);
+      return newTeam;
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('Unknown error occurred'));
+      throw err;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return {
     teams,
     members,
@@ -56,5 +77,6 @@ export function useTeams() {
     error,
     fetchTeams,
     fetchTeamMembers,
+    createTeam,
   };
 }
