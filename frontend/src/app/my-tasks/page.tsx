@@ -102,7 +102,7 @@ export default function MyTasksPage() {
     }
   };
 
-  const selectedTask = tasks.find(t => t.id === selectedTaskId);
+  const selectedTask = tasks.find(t => t.id === selectedTaskId) || null;
 
   if (isTasksLoading && isTeamsLoading) {
     return <div className="flex items-center justify-center h-screen text-gray-500">Loading...</div>;
