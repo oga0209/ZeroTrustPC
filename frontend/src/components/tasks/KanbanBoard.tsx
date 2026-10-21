@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import {
   DndContext,
   DragEndEvent,
-  DragstartEvent,
+  DragStartEvent,
   PointerSensor,
   useSensor,
   useSensors,
