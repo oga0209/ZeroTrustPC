@@ -143,7 +143,7 @@ const KanbanBoard = ({ tasks, onTaskMove, onTaskClick, onCreateClick }: any) => 
     { id: 'done', title: 'Done' },
   ];
 
-  const handleDragStart = (event: DragstartEvent) => {
+  const handleDragStart = (event: DragStartEvent) => {
     setActiveId(event.active.id as string);
   };
 
