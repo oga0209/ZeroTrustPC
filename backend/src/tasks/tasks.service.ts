@@ -40,7 +40,7 @@ export class TasksService {
       creatorId: userId,
       assigneeId: dto.assigneeId || null,
       position: 0,
-    }) as Task;
+    }) as unknown as Task;
     return (await this.taskRepository.save(task)) as Task;
   }
 

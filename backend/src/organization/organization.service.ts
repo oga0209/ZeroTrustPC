@@ -31,7 +31,7 @@ export class OrganizationService {
       ...createWorkspaceDto,
       ownerId,
     });
-    return (await this.workspaceRepository.save(workspace)) as Promise<Workspace>;
+    return (await this.workspaceRepository.save(workspace)) as Workspace;
   }
 
   async getWorkspace(id: string): Promise<Workspace> {
@@ -50,8 +50,8 @@ export class OrganizationService {
       description,
       workspaceId,
       teamId,
-    } as Project);
-    return (await this.projectRepository.save(project)) as Promise<Project>;
+    } as unknown as Project);
+    return (await this.projectRepository.save(project)) as Project;
   }
 
   async getProjectsByWorkspace(workspaceId: string): Promise<Project[]> {
@@ -62,8 +62,8 @@ export class OrganizationService {
     const team = this.teamRepository.create({
       name,
       workspaceId,
-    } as Team);
-    return (await this.teamRepository.save(team)) as Promise<Team>;
+    } as unknown as Team);
+    return (await this.teamRepository.save(team)) as Team;
   }
 
   async getTeamsByWorkspace(workspaceId: string): Promise<Team[]> {
@@ -93,7 +93,7 @@ export class OrganizationService {
       userId,
       role,
     });
-    return (await this.workspaceMemberRepository.save(member)) as Promise<WorkspaceMember>;
+    return (await this.workspaceMemberRepository.save(member)) as WorkspaceMember;
   }
 
   async updateMemberRole(workspaceId: string, userId: string, role: string): Promise<WorkspaceMember> {
@@ -102,6 +102,6 @@ export class OrganizationService {
     });
     if (!member) throw new NotFoundException('Workspace member not found');
     member.role = role;
-    return (await this.workspaceMemberRepository.save(member)) as Promise<WorkspaceMember>;
+    return (await this.workspaceMemberRepository.save(member)) as WorkspaceMember;
   }
 }
