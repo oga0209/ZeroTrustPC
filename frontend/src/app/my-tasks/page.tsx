@@ -58,8 +58,12 @@ export default function MyTasksPage() {
   };
 
   const handleCreateTask = async (newTaskData: any) => {
+    if (!workspaceId) {
+      alert('No active workspace selected.');
+      return;
+    }
     try {
-      await createTask(newTaskData);
+      await createTask({ ...newTaskData, workspaceId });
       await fetchTasks();
     } catch (err) {
       console.error('Failed to create task', err);
