@@ -179,11 +179,12 @@ export default function TeamsPage() {
         onCreate={handleCreateTeam}
       />
 
-      <AddMemberModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        onAdd={handleAddMember}
-      />
+      {isAddModalOpen && (
+        <AddMemberModal
+          onClose={() => setIsAddModalOpen(false)}
+          onAdd={handleAddMember}
+        />
+      )}
     </div >
   );
 }
