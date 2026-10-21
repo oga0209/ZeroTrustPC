@@ -7,6 +7,7 @@ import TaskList from '@/components/tasks/TaskList';
 import AddMemberModal from '@/components/organization/AddMemberModal';
 import { Building2, ArrowLeft, UserPlus, Loader2, AlertCircle } from 'lucide-react';
 import { apiRequest } from '@/lib/api';
+import MemberList from '@/components/organization/MemberList';
 
 export default function WorkspaceDetailPage() {
   const params = useParams();
@@ -42,7 +43,7 @@ export default function WorkspaceDetailPage() {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="w-10 h-10 animate-spin text-indigo-500" />
-      </div>
+      </div >
     );
   }
 
@@ -57,7 +58,7 @@ export default function WorkspaceDetailPage() {
         >
           Back to Workspaces
         </button>
-      </div>
+      </div >
     );
   }
 
