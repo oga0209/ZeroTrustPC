@@ -133,7 +133,7 @@ export default function WorkspaceDetailPage() {
             // or in a real app, you'd look up the user by email first.
             // Given our current backend, we'll just use the email as the ID for now or try to find it.
             // To keep it simple for this demo, I'll assume the input is a userId.
-            await addMember(email, role);
+            await addMember({ userId: email, role });
             await fetchMembers();
           }}
         />
