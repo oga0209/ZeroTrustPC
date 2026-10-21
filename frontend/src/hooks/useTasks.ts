@@ -144,14 +144,12 @@ export function useTasks() {
     }
   };
 
-  const toggleTaskCompletion = async (task: Task) => {
+  const toggleTaskCompletion = async (id: string) => {
+    const task = tasks.find(t => t.id === id);
+    if (!task) return;
     const newStatus = task.status === 'done' ? 'todo' : 'done';
     try {
-      const updatedTask = await apiRequest<Task>(`/tasks/${task.id}`, {
-        method: 'PUT',
-        body: JSON.stringify({ status: newStatus }),
-      });
-      setTasks(prev => prev.map(t => t.id === task.id ? updatedTask : t));
+      await updateTask(id, { status: newStatus });
     } catch (err) {
       console.error('Failed to toggle task completion', err);
       throw err;
