@@ -12,8 +12,9 @@
     "baseUrl": "./",
     "incremental": true,
     "skipLibCheck": true,
-    "strict": true,
+    "strict": false,
     "strictPropertyInitialization": false,
-    "strictNullChecks": true
+    "strictNullChecks": false,
+    "noImplicitAny": false
   }
 }

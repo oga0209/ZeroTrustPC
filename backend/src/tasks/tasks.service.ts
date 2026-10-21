@@ -116,7 +116,7 @@ export class TasksService {
     query.orderBy(`task.${sortField}`, 'ASC');
 
     // Pagination
-    const limit = filters.limit ? parseInt(filters.limit) : 50;
+    const limit = filters.limit ?? 50;
     if (filters.cursor) {
       query.andWhere('task.id > :cursor', { cursor: filters.cursor });
     }
