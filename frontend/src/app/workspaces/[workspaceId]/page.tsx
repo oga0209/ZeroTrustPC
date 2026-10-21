@@ -28,7 +28,7 @@ export default function WorkspaceDetailPage() {
         const data = await apiRequest<any>(`/organization/workspaces/${workspaceId}`);
         setWorkspace(data);
         // Fetch members after workspace is loaded
-        await fetchMembers(workspaceId);
+        await fetchMembers();
       } catch (err) {
         console.error('Failed to load workspace:', err);
       } finally {
@@ -129,7 +129,7 @@ export default function WorkspaceDetailPage() {
           onClose={() => setIsAddModalOpen(false)}
           onAdd={async (email, role) => {
             await addMember({ userId: email, role });
-            await fetchMembers(workspaceId);
+            await fetchMembers();
           }}
         />
       )}
