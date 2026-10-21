@@ -6,16 +6,18 @@ import { useAuth } from '@/hooks/useAuth';
 import { useWorkspaces } from '@/hooks/useWorkspaces';
 import { useTeams } from '@/hooks/useTeams';
 import TeamSelector from '@/components/organization/TeamSelector';
-import { Users, Loader2, AlertCircle } from 'lucide-react';
+import CreateTeamModal from '@/components/organization/CreateTeamModal';
+import { Users, Loader2, AlertCircle, Plus } from 'lucide-react';
 
 export default function TeamsPage() {
   const { user, isLoading: authLoading } = useAuth();
   const router = useRouter();
   const { workspaces, isLoading: workspacesLoading, fetchWorkspaces } = useWorkspaces();
-  const { teams, members, isLoading: teamsLoading, fetchTeams, fetchTeamMembers } = useTeams();
+  const { teams, members, isLoading: teamsLoading, fetchTeams, fetchTeamMembers, createTeam } = useTeams();
 
   const [selectedTeamId, setSelectedTeamId] = useState<string | null>(null);
   const [workspaceId, setWorkspaceId] = useState<string | null>(null);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   // 1. Fetch workspaces
   useEffect(() => {
@@ -43,6 +45,16 @@ export default function TeamsPage() {
     }
   }, [selectedTeamId, fetchTeamMembers]);
 
+  const handleCreateTeam = async (name: string) => {
+    if (!workspaceId) {
+      alert('No active workspace selected.');
+      return;
+    }
+    await createTeam(workspaceId, name);
+    // Refresh teams list
+    await fetchTeams(workspaceId);
+  };
+
   if (authLoading) {
     return <div className="flex items-center justify-center h-screen text-gray-500">Checking authentication...</div>;
   }
@@ -53,9 +65,19 @@ export default function TeamsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 p-8">
-      <header className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900">Teams</h1>
-        <p className="text-slate-500">Manage your organization's teams and their members.</p>
+      <header className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Teams</h1>
+          <p className="text-slate-500">Manage your organization's teams and their members.</p>
+        </div>
+
+        <button
+          onClick={() => setIsCreateModalOpen(true)}
+          className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors font-medium shadow-sm"
+        >
+          <Plus className="w-5 h-5" />
+          Create New Team
+        </button>
       </header>
 
       <div className="max-w-4xl mx-auto space-y-6">
@@ -72,7 +94,7 @@ export default function TeamsPage() {
                 <option key={ws.id} value={ws.id}>{ws.name}</option>
               ))}
             </select>
-          </div>
+          </div >
         )}
 
         {/* Team Selection */}
@@ -113,27 +135,33 @@ export default function TeamsPage() {
                       <div>
                         <div className="font-medium text-slate-900">{member.name}</div>
                         <div className="text-sm text-slate-500">{member.email}</div>
-                      </div>
+                      </div >
                     </div>
-                  </div>
+                  </div >
                 ))}
-              </div>
+              </div >
             ) : (
               <div className="flex flex-col items-center justify-center py-12 text-slate-400">
                 <Users className="w-12 h-12 mb-4 opacity-20" />
                 <p>No members found in this team.</p>
-              </div>
+              </div >
             )}
-          </div>
+          </div >
         )}
 
         {/* Empty state for no selection */}
         {!selectedTeamId && !teamsLoading && (
           <div className="text-center py-12 text-slate-400">
             <p>Please select a team from the dropdown above to view its members.</p>
-          </div>
+          </div >
         )}
-      </div>
-    </div>
+      </div >
+
+      <CreateTeamModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onCreate={handleCreateTeam}
+      />
+    </div >
   );
 }
