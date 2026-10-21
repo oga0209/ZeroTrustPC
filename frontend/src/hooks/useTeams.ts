@@ -70,6 +70,25 @@ export function useTeams() {
     }
   };
 
+  const addMember = async (teamId: string, email: string) => {
+    setIsLoading(true);
+    setError(null);
+
+    try {
+      const newMember = await apiRequest<TeamMember>(`/organization/teams/${teamId}/members`, {
+        method: 'POST',
+        body: JSON.stringify({ email }),
+      });
+      setMembers((prev) => [...prev, newMember]);
+      return newMember;
+    } catch (err) {
+      setError(err instanceof Error ? err : new Error('Unknown error occurred'));
+      throw err;
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return {
     teams,
     members,
@@ -78,5 +97,6 @@ export function useTeams() {
     fetchTeams,
     fetchTeamMembers,
     createTeam,
+    addMember,
   };
 }
