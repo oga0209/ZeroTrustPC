@@ -8,6 +8,7 @@ import { TeamMember } from './entities/team_member.entity';
 import { WorkspaceMember } from './entities/workspace_member.entity';
 import { ProjectMember } from './entities/project_member.entity';
 import { CreateWorkspaceDto } from './dto/create-workspace.dto';
+import { User } from '../auth/entities/user.entity';
 
 @Injectable()
 export class OrganizationService {
