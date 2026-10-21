@@ -50,7 +50,7 @@ const MOOD_OPTIONS = [
   { label: '辛い', value: '🤒' },
 ];
 
-const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
+const TaskDetailDrawer = ({ task, isOpen, onClose, onSave }: TaskDetailDrawerProps) => {
   const { updateTask, fetchComments, addComment } = useTasks();
   const { user } = useAuth();
   const [isSaving, setIsSaving] = useState(false);
@@ -136,7 +136,7 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
               <X size={20} />
             </button>
             <h3 className="font-bold text-slate-900">Task Details</h3>
-          </div>
+          </div >
           <div className="flex items-center gap-2">
             <button
               onClick={handleSave}
@@ -145,8 +145,8 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
             >
               {isSaving ? 'Saving...' : 'Save'}
             </button>
-          </div>
-        </div>
+          </div >
+        </div >
 
         <div className="flex-1 overflow-y-auto p-6 space-y-8">
           {/* Title & Status Section */}
@@ -160,7 +160,7 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
                 className="w-full text-xl font-bold text-slate-900 border-none focus:ring-0 p-0 placeholder:text-slate-300"
                 placeholder="Task title..."
               />
-            </div>
+            </div >
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
@@ -174,7 +174,7 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
                     <option key={opt.value} value={opt.value}>{opt.label}</option>
                   ))}
                 </select>
-              </div>
+              </div >
               <div className="space-y-1">
                 <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Priority</label>
                 <select
@@ -186,9 +186,9 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
                     <option key={opt.value} value={opt.value}>{opt.label}</option>
                   ))}
                 </select>
-              </div>
-            </div>
-          </div>
+              </div >
+            </div >
+          </div >
 
           {/* Description Section */}
           <div className="space-y-2">
@@ -202,7 +202,7 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
               className="w-full min-h-[120px] p-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none transition-all resize-none"
               placeholder="Add more details about this task..."
             />
-          </div>
+          </div >
 
           {/* Comments Section */}
           <div className="space-y-4">
@@ -212,34 +212,34 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
                 Comments
               </label>
               <span className="text-xs text-slate-400">{comments.length} messages</span >
-            </div>
+            </div >
 
             <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2">
               {isLoadingComments ? (
-                <div className="flex justify-center py-4 text-slate-400 text-sm">Loading comments...</div>
+                <div className="flex justify-center py-4 text-slate-400 text-sm">Loading comments...</div >
               ) : comments.length === 0 ? (
-                <div className="text-center py-4 text-slate-400 text-sm italic">No comments yet. Be the first!</div>
+                <div className="text-center py-4 text-slate-400 text-sm italic">No comments yet. Be the first!</div >
               ) : (
                 comments.map((comment) => (
                   <div key={comment.id} className="flex gap-3">
                     <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-xs font-bold flex-shrink-0">
                       {comment.authorId ? 'U' : '?'}
-                    </div>
+                    </div >
                     <div className="flex-1 space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-700">User</span >
                         <span className="text-[10px] text-slate-400">
                           {new Date(comment.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span >
-                      </div>
+                      </div >
                       <div className="text-sm text-slate-600 bg-slate-50 p-2 rounded-lg rounded-tl-none">
                         {comment.text}
-                      </div>
-                    </div>
-                  </div>
+                      </div >
+                    </div >
+                  </div >
                 ))
               )}
-            </div>
+            </div >
 
             <form onSubmit={handleAddComment} className="relative mt-4">
               <input
@@ -257,9 +257,9 @@ const TaskDetailDrawer = ({ task, isOpen, onClose }: TaskDetailDrawerProps) => {
                 <Send size={18} />
               </button>
             </form>
-          </div>
-        </div>
-      </div>
+          </div >
+        </div >
+      </div >
     </>
   );
 }

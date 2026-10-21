@@ -134,7 +134,7 @@ export default function Home() {
         </div>
 
         <div className="flex items-center gap-4">
-          <TaskSearch onTaskClick={(id) => setSelectedTaskId(id)} />
+          <TaskSearch onTaskClick={(id: string) => setSelectedTaskId(id)} />
 
           <div className="flex items-center bg-white rounded-xl p-1 border border-slate-200 shadow-sm w-fit">
             <button
@@ -170,8 +170,8 @@ export default function Home() {
             viewMode === 'list' ? (
               <TaskList
                 tasks={todayTasks}
-                onTaskClick={(id) => setSelectedTaskId(id)}
-                onToggleComplete={(id) => {}}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
+                onToggleComplete={(id: string) => {}}
                 onCreateClick={() => setIsCreateModalOpen(true)}
                 onTransfer={handleTransfer}
                 onMoodChange={handleMoodChange}
@@ -181,7 +181,7 @@ export default function Home() {
               <KanbanBoard
                 tasks={todayTasks}
                 onTaskMove={handleTaskMove}
-                onTaskClick={(id) => setSelectedTaskId(id)}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
                 onCreateClick={() => setIsCreateModalOpen(true)}
               />
             )
@@ -213,7 +213,7 @@ export default function Home() {
               <KanbanBoard
                 tasks={weekTasks}
                 onTaskMove={handleTaskMove}
-                onTaskClick={(id) => setSelectedTaskId(id)}
+                onTaskClick={(id: string) => setSelectedTaskId(id)}
                 onCreateClick={() => setIsCreateModalOpen(true)}
               />
             )
