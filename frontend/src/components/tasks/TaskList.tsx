@@ -3,16 +3,7 @@
 import React from 'react';
 import { Plus } from 'lucide-react';
 import TaskItem from './TaskItem';
-
-interface Task {
-  id: string;
-  title: string;
-  status: string;
-  priority: string;
-  mood?: string | null;
-  dueAt?: string;
-  assigneeId?: string;
-}
+import { Task } from '@/hooks/useTasks';
 
 interface TaskListProps {
   tasks: Task[];
@@ -69,4 +60,3 @@ const TaskList = ({ tasks, onTaskClick, onToggleComplete, onCreateClick, onTrans
 };
 
 export default TaskList;
-

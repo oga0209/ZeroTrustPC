@@ -2,20 +2,10 @@
 
 import React from 'react';
 import { Calendar, Tag, User, ArrowRightLeft, Megaphone } from 'lucide-react';
+import { Task } from '@/hooks/useTasks';
 
 interface TaskItemProps {
-  task: {
-    id: string;
-    title: string;
-    status: string;
-    priority: string;
-    mood?: string | null;
-    dueAt?: string;
-    assignee?: {
-      id: string;
-      name: string;
-    } | null;
-  };
+  task: Task;
   onClick: (id: string) => void;
   onToggleComplete: (id: string) => void;
   onTransfer?: (id: string) => void;
@@ -55,7 +45,7 @@ const TaskItem = ({ task, onClick, onToggleComplete, onTransfer, onMoodChange, o
         <div className="flex flex-col">
           <span className={`text-sm font-medium ${task.status === 'done' ? 'line-through text-gray-400' : 'text-gray-700'}`}>
             {task.title}
-          </span >
+          </span>
           {task.mood && (
             <span className="text-xs text-gray-500">{task.mood}</span>
           )}
@@ -63,41 +53,39 @@ const TaskItem = ({ task, onClick, onToggleComplete, onTransfer, onMoodChange, o
         <div className="flex items-center gap-3">
           <span className={`text-xs px-2 py-1 rounded-full font-semibold ${priorityColors[task.priority] || priorityColors.medium}`}>
             {task.priority}
-          </span >
+          </span>
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1 text-xs text-gray-500">
-            <User size={12} />
-            <span>{task.assignee?.name || 'Unassigned'}</span>
-          </div>
-          <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-            {onNudge && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onNudge(task.id);
-                }}
-                className="p-1 hover:bg-orange-100 rounded-full text-orange-600"
-                title="Nudge assignee"
-              >
-                <Megaphone size={14} />
-              </button>
-            )}
-            {onTransfer && (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onTransfer(task.id);
-                }}
-                className="p-1 hover:bg-indigo-100 rounded-full text-indigo-600"
-                title="Transfer task"
-              >
-                <ArrowRightLeft size={14} />
-              </button>
-            )}
-          </div>
+        <div className="flex items-center gap-1 text-xs text-gray-500">
+          <User size={12} />
+          <span>{task.assignee?.name || 'Unassigned'}</span>
+        </div>
+        <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+          {onNudge && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onNudge(task.id);
+              }}
+              className="p-1 hover:bg-orange-100 rounded-full text-orange-600"
+              title="Nudge assignee"
+            >
+              <Megaphone size={14} />
+            </button>
+          )}
+          {onTransfer && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onTransfer(task.id);
+              }}
+              className="p-1 hover:bg-indigo-100 rounded-full text-indigo-600"
+              title="Transfer task"
+            >
+              <ArrowRightLeft size={14} />
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -105,4 +93,3 @@ const TaskItem = ({ task, onClick, onToggleComplete, onTransfer, onMoodChange, o
 };
 
 export default TaskItem;
-
