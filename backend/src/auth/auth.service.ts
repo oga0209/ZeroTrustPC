@@ -20,9 +20,9 @@ export class AuthService {
       password: hashedPassword,
       authProvider: 'password',
     });
-    const savedUser = await this.userRepository.save(user);
+    const savedUser = (await this.userRepository.save(user)) as User;
     const { password, ...result } = savedUser;
-    return result;
+    return result as Partial<User>;
   }
 
   async login(email: string, pass: string): Promise<{ access_token: string; user: any }> {

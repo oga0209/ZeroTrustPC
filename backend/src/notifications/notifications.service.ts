@@ -10,14 +10,14 @@ export class NotificationsService {
     private readonly notificationRepository: Repository<Notification>,
   ) {}
 
-  async create(userId: string, type: string, taskId: string | null, payload: any): Promise<Notification> {
+  async create(userId: string, type: NotificationType, taskId: string | null, payload: any): Promise<Notification> {
     const notification = this.notificationRepository.create({
       userId,
       type,
       taskId,
       payload,
     });
-    return await this.notificationRepository.save(notification);
+    return await this.notificationRepository.save(notification) as Notification;
   }
 
   async findByUserId(userId: string, limit = 50, cursor?: string): Promise<{notifications: Notification[], nextCursor: string | null}> {

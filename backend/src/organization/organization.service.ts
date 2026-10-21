@@ -1,12 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Workspace } from './entities/workspace.entity';
 import { Project } from './entities/project.entity';
 import { Team } from './entities/team.entity';
+import { Workspace } from './entities/workspace.entity';
 import { TeamMember } from './entities/team_member.entity';
 import { WorkspaceMember } from './entities/workspace_member.entity';
-import { ProjectMember } from './entities/project_member.entity';
 import { CreateWorkspaceDto } from './dto/create-workspace.dto';
 
 @Injectable()
@@ -31,7 +30,7 @@ export class OrganizationService {
       ...createWorkspaceDto,
       ownerId,
     });
-    return this.workspaceRepository.save(workspace);
+    return this.workspaceRepository.save(workspace) as Promise<Workspace>;
   }
 
   async getWorkspace(id: string): Promise<Workspace> {
@@ -41,8 +40,6 @@ export class OrganizationService {
   }
 
   async getUserWorkspaces(userId: string): Promise<Workspace[]> {
-    // Find workspaces where user is owner OR a member of a team in that workspace
-    // For simplicity, we'll start with workspaces owned by the user
     return this.workspaceRepository.find({ where: { ownerId: userId } });
   }
 
@@ -52,8 +49,8 @@ export class OrganizationService {
       description,
       workspaceId,
       teamId,
-    });
-    return this.projectRepository.save(project);
+    } as Project);
+    return this.projectRepository.save(project) as Promise<Project>;
   }
 
   async getProjectsByWorkspace(workspaceId: string): Promise<Project[]> {
@@ -64,8 +61,8 @@ export class OrganizationService {
     const team = this.teamRepository.create({
       name,
       workspaceId,
-    });
-    return this.teamRepository.save(team);
+    } as Team);
+    return this.teamRepository.save(team) as Promise<Team>;
   }
 
   async getTeamsByWorkspace(workspaceId: string): Promise<Team[]> {
@@ -95,7 +92,7 @@ export class OrganizationService {
       userId,
       role,
     });
-    return this.workspaceMemberRepository.save(member);
+    return this.workspaceMemberRepository.save(member) as Promise<WorkspaceMember>;
   }
 
   async updateMemberRole(workspaceId: string, userId: string, role: string): Promise<WorkspaceMember> {
@@ -104,6 +101,6 @@ export class OrganizationService {
     });
     if (!member) throw new NotFoundException('Workspace member not found');
     member.role = role;
-    return this.workspaceMemberRepository.save(member);
+    return this.workspaceMemberRepository.save(member) as Promise<WorkspaceMember>;
   }
 }

@@ -40,8 +40,8 @@ export class TasksService {
       creatorId: userId,
       assigneeId: dto.assigneeId || null,
       position: 0,
-    });
-    return await this.taskRepository.save(task);
+    }) as Task;
+    return (await this.taskRepository.save(task)) as Task;
   }
 
   async findAll(userId: string, filters: TaskFilters): Promise<{tasks: Task[], nextCursor: string | null}> {
@@ -143,7 +143,7 @@ export class TasksService {
   async update(id: string, userId: string, dto: any): Promise<Task> {
     const task = await this.findOne(id, userId);
     Object.assign(task, dto);
-    return await this.taskRepository.save(task);
+    return (await this.taskRepository.save(task)) as Task;
   }
 
   async remove(id: string, userId: string): Promise<void> {
@@ -180,7 +180,7 @@ export class TasksService {
     }
 
     task.position = newPosition;
-    return await this.taskRepository.save(task);
+    return (await this.taskRepository.save(task)) as Task;
   }
 
   async transferTask(taskId: string, newAssigneeId: string, actorId: string): Promise<Task> {
@@ -189,13 +189,13 @@ export class TasksService {
 
     const oldAssigneeId = task.assigneeId;
     task.assigneeId = newAssigneeId;
-    const updatedTask = await this.taskRepository.save(task);
+    const updatedTask = await this.taskRepository.save(task) as Task;
 
     // Send notification to the new assignee
     const notificationMsg = `Task "${task.title}" has been transferred to you.`;
     await this.notificationsService.create(
       newAssigneeId,
-      'task_transfer',
+      'task_transfer' as any,
       task.id,
       { body: notificationMsg },
     );
@@ -204,9 +204,6 @@ export class TasksService {
       taskId: task.id,
       message: notificationMsg,
     });
-
-    // Optional: notify the old assignee?
-    // if (oldAssigneeId) { ... }
 
     return updatedTask;
   }
@@ -220,7 +217,7 @@ export class TasksService {
     const notificationMsg = `Please update the status (emoji) for task: "${task.title}"`;
     await this.notificationsService.create(
       task.assigneeId,
-      'task_nudge',
+      'task_nudge' as any,
       task.id,
       { body: notificationMsg },
     );
@@ -239,9 +236,9 @@ export class TasksService {
       taskId,
       authorId: userId,
       body,
-    });
+    }) as Comment;
 
-    const savedComment = await this.commentRepository.save(comment);
+    const savedComment = await this.commentRepository.save(comment) as Comment;
 
     // Notification Logic
     const mentions = body.match(/@\w+/g) || [];
@@ -250,7 +247,7 @@ export class TasksService {
         const mentionedUserId = mention.substring(1); // Simplified: username as ID
         await this.notificationsService.create(
           mentionedUserId,
-          'mentioned',
+          'mentioned' as any,
           task.id,
           { body: `You were mentioned in task: ${task.title}` },
         );

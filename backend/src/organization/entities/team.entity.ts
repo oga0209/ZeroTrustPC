@@ -1,6 +1,7 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, OneToMany } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, DeleteDateColumn, OneToMany, ManyToOne, JoinColumn } from 'typeorm';
 import { TeamMember } from './team_member.entity';
 import { Project } from './project.entity';
+import { Workspace } from './workspace.entity';
 
 @Entity('teams')
 export class Team {
@@ -12,6 +13,10 @@ export class Team {
 
   @Column({ type: 'uuid' })
   workspaceId: string;
+
+  @ManyToOne(() => Workspace)
+  @JoinColumn({ name: 'workspaceId' })
+  workspace: Workspace;
 
   @CreateDateColumn()
   createdAt: Date;
