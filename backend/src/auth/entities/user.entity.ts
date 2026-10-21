@@ -29,13 +29,13 @@ export class User {
   @Column({ type: 'varchar', length: 20, default: 'user' })
   role: string; // admin, user
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'createdAt' })
   createdAt: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updatedAt' })
   updatedAt: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deletedAt' })
   deletedAt: Date | null;
 
   @OneToMany(() => WorkspaceMember, (wm) => wm.user)

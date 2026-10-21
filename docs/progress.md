@@ -6,7 +6,7 @@ ZeroTrustPC is a task management application with a focus on team collaboration 
 ## 🛠️ Tech Stack
 - **Backend:** NestJS, TypeORM, PostgreSQL, Redis
 - **Frontend:** Next.js, Tailwind CSS, Lucide React, @dnd-kit
-- **Deployment:** Docker, Docker Compose, AWS EC2
+- **Deployment:** Docker, Docker Compose, AWS EC2 (Planned)
 
 ## 🚀 Implementation Status
 
@@ -34,23 +34,24 @@ ZeroTrustPC is a task management application with a focus on team collaboration 
   - Deployment Runbook & Documentation
   - Fix Backend Build Errors in Docker (Dependencies, tsconfig, and TypeORM casting)
   - Fix Frontend Build Errors (JSX syntax, module resolution with @ alias, and component props)
-- [x] **Step 6: Final Deployment & Production Readiness**
+- [x] **Step 6: Final Deployment & Production Readiness (Local/Codespaces Debugging)**
   - Resolved cascading TypeScript and JSX syntax errors blocking Docker builds.
+  - Resolved TypeORM `DataSource` dependency issues in NestJS.
+  - Cleaned up environment-specific "hacks" (CORS settings, relative paths in Codespaces) to prepare for AWS EC2 deployment.
 
 ### 🚧 In Progress
 - [ ] **Step 7: Advanced Features & Polish**
   - Real-time notifications (WebSockets)
   - Search & Filtering refinement
   - Advanced Task Analytics
+- [ ] **Step 8: AWS EC2 Deployment**
+  - Provision EC2 instance
+  - Configure Security Groups (Port 80/443, 3000, 3001, 5432, 6379)
+  - Install Docker/Docker Compose on EC2
+  - Deploy via Git/Docker Compose
+  - Setup Domain/SSL (Optional/Future)
 
 ## 📝 Notes
-- The project currently uses `@dnd-kit` for Kanban functionality.
-- Task details are managed via a side drawer for a seamless user experience.
-- Deployment guide is available in `docs/DEPLOYMENT.md`.
-- Infrastructure is fully containerized via Docker Compose.
-- **Recent Technical Fixes (Build Blocking):**
-  - Fixed `AddMemberModal.tsx` and other components' malformed JSX tags (`</div >`).
-  - Standardized `toggleTaskCompletion` in `useTasks.ts` to accept `id: string` instead of `Task` object for consistency.
-  - Fixed TypeScript type mismatch in `my-tasks/page.tsx` by ensuring `selectedTask` is `Task | null` instead of `Task | undefined`.
-  - Resolved `onSave` prop missing error in `TaskDetailDrawer` by updating its interface and implementation.
-  - Fixed implicit `any` type error for `id` in `page.tsx` callback.
+- **Current State:** The codebase is now "Clean". Environment-specific workarounds used during Codespaces debugging have been reverted to ensure the application runs predictably in a production-like environment (AWS EC2).
+- **Deployment Plan:** The transition to AWS EC2 will focus on deploying the containerized application to a stable, standard Linux environment.
+- **Next Steps:** Complete the deployment to EC2, then proceed to Step 7 (Advanced Features).

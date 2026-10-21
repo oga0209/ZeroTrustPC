@@ -68,14 +68,14 @@ export class TasksService {
     } else if (filters.scope === 'teams') {
       query.andWhere(
         `task.projectId IN (
-          SELECT project_id FROM project_members WHERE user_id = :userId
+          SELECT "projectId" FROM project_members WHERE "userId" = :userId
         )`,
         { userId },
       );
     } else if (filters.scope === 'combined') {
       query.andWhere(
         `(task.assigneeId = :userId OR task.projectId IN (
-          SELECT project_id FROM project_members WHERE user_id = :userId
+          SELECT "projectId" FROM project_members WHERE "userId" = :userId
         ))`,
         { userId },
       );
@@ -159,6 +159,7 @@ export class TasksService {
 
   async moveTask(id: string, userId: string, prevId: string | null, nextId: string | null): Promise<Task> {
     const task = await this.findOne(id, userId);
+    if (!task) throw new NotFoundException('Task not found');
 
     let newPosition: number;
 

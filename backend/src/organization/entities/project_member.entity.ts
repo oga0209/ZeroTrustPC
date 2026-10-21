@@ -8,22 +8,22 @@ export class ProjectMember {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ type: 'uuid', name: 'projectId' })
   projectId: string;
 
-  @Column({ type: 'uuid'})
+  @Column({ type: 'uuid', name: 'userId' })
   userId: string;
 
   @Column({ type: 'varchar', length: 20, default: 'member' })
   role: string; // project_admin, member, viewer
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'createdAt' })
   createdAt: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updatedAt' })
   updatedAt: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deletedAt' })
   deletedAt: Date | null;
 
   @ManyToOne(() => Project, (project) => project.members)

@@ -1,6 +1,4 @@
-const API_BASE_URL = typeof window !== 'undefined' && !window.location.hostname.includes('localhost')
-  ? 'https://bug-free-space-disco-wr6q7g9q43v6-3000.app.github.dev'
-  : (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000');
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
 
 export async function apiRequest<T>(
   endpoint: string,
@@ -14,9 +12,7 @@ export async function apiRequest<T>(
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const url = `${API_BASE_URL}${endpoint}`;
-
-  const response = await fetch(url, {
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     ...options,
     headers,
   });

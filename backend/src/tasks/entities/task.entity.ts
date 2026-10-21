@@ -10,23 +10,23 @@ export class Task {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'uuid' })
+  @Column({ type: 'uuid', name: 'workspaceId' })
   workspaceId: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ type: 'uuid', name: 'projectId', nullable: true })
   projectId: string | null;
 
-  @Column({ type: 'uuid' })
+  @Column({ type: 'uuid', name: 'creatorId' })
   creatorId: string;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ type: 'uuid', name: 'assigneeId', nullable: true })
   assigneeId: string | null;
 
   @ManyToOne(() => User)
   @JoinColumn({ name: 'assigneeId' })
   assignee: User | null;
 
-  @Column({ type: 'uuid', nullable: true })
+  @Column({ type: 'uuid', name: 'parentId', nullable: true })
   parentId: string | null;
 
   @Column({ type: 'varchar', length: 500 })
@@ -44,19 +44,19 @@ export class Task {
   @Column({ type: 'varchar', length: 10, nullable: true })
   mood: string | null; // 😊, 😟, 🤒
 
-  @Column({ type: 'timestamptz', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true, name: 'dueAt' })
   dueAt: Date | null;
 
-  @Column({ type: 'timestamptz', nullable: true })
+  @Column({ type: 'timestamptz', nullable: true, name: 'completedAt' })
   completedAt: Date | null;
 
-  @CreateDateColumn()
+  @CreateDateColumn({ name: 'createdAt' })
   createdAt: Date;
 
-  @UpdateDateColumn()
+  @UpdateDateColumn({ name: 'updatedAt' })
   updatedAt: Date;
 
-  @DeleteDateColumn()
+  @DeleteDateColumn({ name: 'deletedAt' })
   deletedAt: Date | null;
 
   @Column({ type: 'numeric', precision: 20, scale: 10, default: 0 })
