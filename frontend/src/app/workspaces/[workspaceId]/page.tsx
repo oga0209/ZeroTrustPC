@@ -129,7 +129,7 @@ export default function WorkspaceDetailPage() {
         <AddMemberModal
           onClose={() => setIsAddModalOpen(false)}
           onAdd={async (email, role) => {
-            await addMember({ userId: email, role });
+            await addMember({ email, role });
             await fetchMembers();
           }}
         />

@@ -70,9 +70,9 @@ export class OrganizationController {
   @Post('workspaces/:id/members')
   async addMemberToWorkspace(
     @Param('id') workspaceId: string,
-    @Body() body: { userId: string; role?: string },
+    @Body() body: { email: string; role?: string },
   ) {
-    return this.orgService.addMemberToWorkspace(workspaceId, body.userId, body.role);
+    return this.orgService.addMemberToWorkspace(workspaceId, body.email, body.role);
   }
 
   @Patch('workspaces/:id/members/:userId')

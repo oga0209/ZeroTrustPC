@@ -24,6 +24,8 @@ export class OrganizationService {
     private readonly workspaceMemberRepository: Repository<WorkspaceMember>,
     @InjectRepository(ProjectMember)
     private readonly projectMemberRepository: Repository<ProjectMember>,
+    @InjectRepository(User)
+    private readonly userRepository: Repository<User>,
   ) {}
 
   async createWorkspace(createWorkspaceDto: CreateWorkspaceDto, ownerId: string): Promise<Workspace> {
@@ -86,11 +88,14 @@ export class OrganizationService {
     });
   }
 
-  async addMemberToWorkspace(workspaceId: string, userId: string, role: string = 'member'): Promise<WorkspaceMember> {
+  async addMemberToWorkspace(workspaceId: string, email: string, role: string = 'member'): Promise<WorkspaceMember> {
+    const user = await this.userRepository.findOne({ where: { email } });
+    if (!user) throw new NotFoundException(`User with email ${email} not found`);
+
     await this.getWorkspace(workspaceId);
     const member = this.workspaceMemberRepository.create({
       workspaceId,
-      userId,
+      userId: user.id,
       role,
     });
     return (await this.workspaceMemberRepository.save(member)) as WorkspaceMember;

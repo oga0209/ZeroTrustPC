@@ -8,6 +8,7 @@ import { WorkspaceMember } from './entities/workspace_member.entity';
 import { TeamMember } from './entities/team_member.entity';
 import { Project } from './entities/project.entity';
 import { ProjectMember } from './entities/project_member.entity';
+import { User } from '../auth/entities/user.entity';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { ProjectMember } from './entities/project_member.entity';
       TeamMember,
       Project,
       ProjectMember,
+      User,
     ]),
   ],
   controllers: [OrganizationController],
